@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>YOUR CAFE — Specialty Coffee &amp; Bakery • Interactive Demo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#F5F5F7',
+            ink: '#1D1D1F',
+            muted: '#86868B',
+            line: '#E5E5EA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'Noto Sans Arabic', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'Noto Sans Arabic', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 2px 12px rgba(0, 0, 0, 0.04)',
+            'card': '0 10px 30px rgba(0, 0, 0, 0.06)',
+            'float': '0 20px 50px rgba(0, 0, 0, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent: #1D1D1F;
+      --accent-hover: #000000;
+      --accent-soft: #F5F5F7;
+      --accent-text: #FFFFFF;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Dynamic Accent Theme Utility Classes */
+    .bg-accent { background-color: var(--accent) !important; color: var(--accent-text) !important; }
+    .bg-accent:hover { background-color: var(--accent-hover) !important; }
+    .text-accent { color: var(--accent) !important; }
+    .border-accent { border-color: var(--accent) !important; }
+    .bg-accent-soft { background-color: var(--accent-soft) !important; }
+
+    /* Hide Scrollbar for Horizontal Pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth Entrance Animations */
+    .sheet-up {
+      animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Graceful Image Fallback Gradient */
+    .img-fallback {
+      background: linear-gradient(135deg, #F5F5F7 0%, #E5E5EA 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-black selection:text-white pb-24 md:pb-0">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+        <div id="brand-monogram" class="w-9 h-9 rounded-full bg-accent flex items-center justify-center font-display font-extrabold text-xs tracking-wider shrink-0 transition-transform group-hover:scale-105">
+          YC
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div class="flex items-center gap-2">
+            <span id="header-brand-name" class="font-display font-extrabold text-sm sm:text-base tracking-tight text-ink truncate">YOUR CAFE</span>
+            <span id="live-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="statusOpen">Open Now</span>
+            </span>
+          </div>
+          <p id="header-brand-tagline" class="text-[11px] text-muted truncate hidden md:block">Specialty Coffee &amp; Bakery • Interactive Demo</p>
+        </div>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Customize Demo Button -->
+        <button id="open-customizer-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-zinc-200 bg-surface hover:bg-zinc-200/70 text-xs font-semibold text-ink transition-colors" title="Customize Demo">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+          <span class="hidden lg:inline" data-i18n="customizeDemoBtn">Customize Demo</span>
+        </button>
+
+        <!-- Recent Orders Button -->
+        <button id="open-orders-btn" type="button" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:px-3 sm:py-1.5 rounded-full border border-zinc-200 bg-white hover:bg-surface text-xs font-semibold text-ink transition-colors" title="Recent Orders">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden xl:inline ms-1.5" data-i18n="recentOrdersBtn">Orders</span>
+          <span id="recent-orders-dot" class="hidden absolute top-1 end-1 w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+
+        <!-- Bilingual Toggle -->
+        <button id="lang-toggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-zinc-200 bg-surface hover:bg-zinc-200/70 text-xs font-bold text-ink transition-colors">
+          عربي
+        </button>
+
+        <!-- Bag / Cart Button -->
+        <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-accent text-xs font-semibold transition-all shadow-soft">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span class="hidden sm:inline" data-i18n="bagBtn">Bag</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== EDITORIAL HERO SECTION ==================== -->
+  <section id="top" class="bg-white border-b border-zinc-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="statusOpen">Open Now</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-zinc-200 text-xs font-medium text-zinc-700" data-i18n="heroPill">
+              Zero Commission • Direct WhatsApp Ordering
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 id="hero-brand-title" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.08]">
+              YOUR CAFE
+            </h1>
+            <p id="hero-brand-subtitle" class="text-sm sm:text-lg text-muted max-w-xl leading-relaxed">
+              Specialty Coffee &amp; Bakery • Interactive Demo
+            </p>
+            <p class="text-xs sm:text-sm text-zinc-500 max-w-lg leading-relaxed" data-i18n="heroDesc">
+              Crafted for modern cafes. Browse our curated specialty coffee, ceremonial matcha, and artisan bakery menu—customize every cup and order car-side, dine-in, takeout, or delivery in seconds.
+            </p>
+          </div>
+
+          <!-- Quick Actions Bar (All wired to +91 96776 90435) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <a href="https://wa.me/919677690435?text=Hello%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 px-3.5 py-3 rounded-full bg-accent font-semibold text-xs sm:text-sm transition-all shadow-soft">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.766.463 3.493 1.341 5.01L2 22l5.125-1.318A9.956 9.956 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+              <span data-i18n="whatsappBtn">WhatsApp</span>
+            </a>
+
+            <a href="tel:+919677690435"
+               class="flex items-center justify-center gap-2 px-3.5 py-3 rounded-full bg-surface hover:bg-zinc-200/80 border border-zinc-200 text-ink font-semibold text-xs sm:text-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <span data-i18n="callBtn">Direct Call</span>
+            </a>
+
+            <a href="sms:+919677690435"
+               class="flex items-center justify-center gap-2 px-3.5 py-3 rounded-full bg-surface hover:bg-zinc-200/80 border border-zinc-200 text-ink font-semibold text-xs sm:text-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+              <span data-i18n="smsBtn">SMS Order</span>
+            </a>
+
+            <button id="hero-customizer-btn" type="button"
+               class="flex items-center justify-center gap-2 px-3.5 py-3 rounded-full bg-surface hover:bg-zinc-200/80 border border-zinc-200 text-ink font-semibold text-xs sm:text-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+              <span data-i18n="customizeShortBtn">Customize</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-float border border-zinc-200/80 aspect-[16/10] sm:aspect-[4/3] img-fallback">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+              alt="Specialty Coffee & Artisan Pastries"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-5 inset-x-5 flex items-end justify-between gap-4 text-white">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-zinc-300 font-semibold" data-i18n="heroCardTag">Interactive Live Demo</p>
+                <p class="text-lg font-display font-bold tracking-tight" data-i18n="heroCardTitle">Try Promo Code: CAFE10</p>
+              </div>
+              <a href="#menu" class="shrink-0 px-4 py-2 rounded-full bg-white text-black font-semibold text-xs hover:bg-zinc-200 transition-colors" data-i18n="exploreMenuBtn">
+                View Menu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE MENU SECTION ==================== -->
+  <section id="menu" class="bg-surface py-10 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Search -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-muted" data-i18n="menuEyebrow">Curated Menu</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-ink mt-0.5" data-i18n="menuTitle">Coffee, Matcha &amp; Bakery</h2>
+        </div>
+
+        <!-- Live Search -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-muted absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input
+            id="menu-search"
+            type="search"
+            placeholder="Search spanish latte, matcha, croissant..."
+            class="w-full ps-11 pe-4 py-2.5 rounded-full bg-white border border-zinc-200 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-black/15 focus:border-black transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Sticky Category Pills + Quick Filter Chips -->
+      <div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 mb-6 space-y-2.5">
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <div id="quick-filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- Menu Grid (Uniform card heights via flex-col & flex-1) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="menu-empty" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-zinc-200">
+        <div class="text-3xl mb-2">☕</div>
+        <p class="text-base font-bold text-ink mb-1" data-i18n="noItemsTitle">No items match your filter</p>
+        <p class="text-xs sm:text-sm text-muted" data-i18n="noItemsSub">Try another search keyword or switch back to All.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLEAN FOOTER ==================== -->
+  <footer class="bg-ink text-zinc-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-start">
+      <div class="space-y-1.5">
+        <div id="footer-brand-name" class="font-display font-bold text-white text-base tracking-tight">YOUR CAFE</div>
+        <p id="footer-brand-tagline" class="text-xs text-zinc-400">Specialty Coffee &amp; Bakery • Interactive Demo</p>
+        <p class="text-xs text-zinc-500 pt-1" data-i18n="footerPitch">
+          Want this custom ordering app branded for your cafe with zero monthly commissions?
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <a href="https://wa.me/919677690435?text=Hello%2C%20I%20saw%20your%20Cafe%20Ordering%20App%20demo%20and%20want%20to%20customize%20it%20for%20my%20cafe." target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs transition-colors">
+          <span data-i18n="footerWhatsapp">WhatsApp: +91 96776 90435</span>
+        </a>
+        <a href="tel:+919677690435"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 hover:border-zinc-500 text-white font-semibold text-xs transition-colors" dir="ltr">
+          <span>Call +91 96776 90435</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING STICKY CART BAR ==================== -->
+  <div id="mobile-cart-bar" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden">
+    <button id="mobile-open-cart-btn" type="button" class="w-full flex items-center justify-between px-5 py-3.5 rounded-full bg-accent shadow-float">
+      <div class="flex items-center gap-3">
+        <span id="mobile-cart-count" class="w-6 h-6 rounded-full bg-white text-black text-xs font-bold flex items-center justify-center">0</span>
+        <span class="font-semibold text-sm" data-i18n="viewBagBtn">View Bag</span>
+      </div>
+      <span id="mobile-cart-total" class="font-bold text-sm" dir="ltr">0.000</span>
+    </button>
+  </div>
+
+  <!-- ==================== 1. CLIENT BRAND CUSTOMIZER MODAL ==================== -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] sheet-up">
+      <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-ink" data-i18n="customizerTitle">Customize Live Demo</h3>
+          <p class="text-[11px] text-muted" data-i18n="customizerSub">Preview your cafe's brand, currency &amp; theme instantly</p>
+        </div>
+        <button id="close-customizer-btn" type="button" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 overflow-y-auto">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="custBrandName">Cafe Name</label>
+          <input id="cfg-brand-name" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-zinc-200 text-sm font-medium focus:outline-none focus:border-black" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="custBrandTagline">Tagline / Subtitle</label>
+          <input id="cfg-brand-tagline" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-zinc-200 text-sm font-medium focus:outline-none focus:border-black" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="custCurrency">Currency</label>
+          <div id="cfg-currency-grid" class="grid grid-cols-5 gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="custTheme">Accent Theme</label>
+          <div id="cfg-theme-grid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-zinc-200 bg-surface flex items-center justify-between gap-3">
+        <button id="reset-customizer-btn" type="button" class="px-4 py-2.5 rounded-full border border-zinc-300 bg-white hover:bg-zinc-100 text-xs font-semibold text-ink" data-i18n="resetBtn">Reset</button>
+        <button id="save-customizer-btn" type="button" class="flex-1 py-2.5 px-5 rounded-full bg-accent text-xs font-bold shadow-soft" data-i18n="applyChangesBtn">Apply &amp; Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. BARISTA ITEM CUSTOMIZATION MODAL ==================== -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white w-full sm:max-w-lg max-h-[92vh] rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col sheet-up">
+      <!-- Image Header -->
+      <div class="relative h-44 img-fallback shrink-0">
+        <img id="modal-item-img" src="" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <button id="close-item-modal-btn" type="button" class="absolute top-3.5 end-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-3.5 inset-x-5 text-white">
+          <h3 id="modal-item-name" class="font-display text-xl font-bold leading-tight"></h3>
+          <p id="modal-item-desc" class="text-xs text-zinc-200 mt-0.5 line-clamp-2"></p>
+        </div>
+      </div>
+
+      <!-- Scrollable Options -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <div id="opt-temp-group">
+          <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="optTemp">Temperature</label>
+          <div id="opt-temp-buttons" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div id="opt-size-group">
+          <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="optSize">Size</label>
+          <div id="opt-size-buttons" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div id="opt-milk-group">
+          <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="optMilk">Milk Choice</label>
+          <div id="opt-milk-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div id="opt-sweet-group">
+          <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="optSweet">Sweetness Level</label>
+          <div id="opt-sweet-buttons" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <div id="opt-addons-group">
+          <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="optAddons">Extra Add-ons</label>
+          <div id="opt-addons-list" class="space-y-2"></div>
+        </div>
+
+        <div>
+          <label for="modal-item-notes" class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-1.5" data-i18n="optNotes">Barista Notes</label>
+          <textarea id="modal-item-notes" rows="2" placeholder="e.g., Less ice, extra hot, oat foam on side..." class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-zinc-200 text-sm focus:outline-none focus:border-black resize-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-zinc-200 bg-surface flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-1 bg-white border border-zinc-200 rounded-full p-1">
+          <button id="modal-qty-minus" type="button" class="w-8 h-8 rounded-full hover:bg-surface font-bold text-ink flex items-center justify-center">−</button>
+          <span id="modal-qty-val" class="w-7 text-center font-bold text-sm">1</span>
+          <button id="modal-qty-plus" type="button" class="w-8 h-8 rounded-full hover:bg-surface font-bold text-ink flex items-center justify-center">+</button>
+        </div>
+
+        <button id="modal-add-btn" type="button" class="flex-1 py-3 px-5 rounded-full bg-accent font-semibold text-sm flex items-center justify-between transition-colors shadow-soft">
+          <span data-i18n="addToBagBtn">Add to Bag</span>
+          <span id="modal-total-price" class="font-bold" dir="ltr">0.000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+    <div class="fixed top-0 end-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink" data-i18n="yourBagTitle">Your Bag</h3>
+          <p class="text-xs text-muted">Ref: <span id="order-ref-id" class="font-mono font-bold text-ink">ORD-4821</span></p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full hover:bg-surface text-ink flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Checkout Section -->
+        <div id="checkout-section" class="space-y-5 hidden">
+          <!-- 4 Order Modes -->
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2" data-i18n="orderModeLabel">Order Mode</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-mode="car" class="mode-btn py-2 px-2 rounded-2xl border text-[11px] font-semibold text-center transition-all" data-i18n="modeCar">🚗 Car-Side</button>
+              <button type="button" data-mode="dinein" class="mode-btn py-2 px-2 rounded-2xl border text-[11px] font-semibold text-center transition-all" data-i18n="modeDineIn">🍽️ Dine-In</button>
+              <button type="button" data-mode="takeout" class="mode-btn py-2 px-2 rounded-2xl border text-[11px] font-semibold text-center transition-all" data-i18n="modeTakeout">🛍️ Takeout</button>
+              <button type="button" data-mode="delivery" class="mode-btn py-2 px-2 rounded-2xl border text-[11px] font-semibold text-center transition-all" data-i18n="modeDelivery">🛵 Delivery</button>
+            </div>
+          </div>
+
+          <!-- Car-Side Fields -->
+          <div id="fields-car" class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-surface border border-zinc-200/80">
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="carModel">Car Model</label>
+              <input id="in-car-model" type="text" placeholder="Land Cruiser" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="carColor">Color</label>
+              <input id="in-car-color" type="text" placeholder="White" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="carPlate">Plate No.</label>
+              <input id="in-car-plate" type="text" placeholder="45892" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <!-- Dine-In Fields -->
+          <div id="fields-dinein" class="hidden p-3.5 rounded-2xl bg-surface border border-zinc-200/80">
+            <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="tableNo">Table Number</label>
+            <input id="in-table-no" type="text" placeholder="e.g., Table 04" class="w-full px-3 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+          </div>
+
+          <!-- Takeout Fields -->
+          <div id="fields-takeout" class="hidden p-3.5 rounded-2xl bg-surface border border-zinc-200/80">
+            <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="pickupTime">Pickup Time</label>
+            <select id="in-pickup-time" class="w-full px-3 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-medium focus:outline-none focus:border-black">
+              <option value="ASAP (10–15 mins)">ASAP (10–15 mins)</option>
+              <option value="In 15 mins">In 15 mins</option>
+              <option value="In 30 mins">In 30 mins</option>
+            </select>
+          </div>
+
+          <!-- Delivery Fields -->
+          <div id="fields-delivery" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 p-3.5 rounded-2xl bg-surface border border-zinc-200/80">
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="delArea">Area</label>
+              <input id="in-del-area" type="text" placeholder="City Center" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="delBldg">Building / Villa</label>
+              <input id="in-del-bldg" type="text" placeholder="Bldg 14, Apt 2" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="delLandmark">Landmark</label>
+              <input id="in-del-landmark" type="text" placeholder="Near Park" class="w-full px-2.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <!-- Customer Info -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="custName">Your Name</label>
+              <input id="in-cust-name" type="text" placeholder="Alex" class="w-full px-3 py-2 rounded-xl bg-surface border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-zinc-600 mb-1" data-i18n="custPhone">Mobile</label>
+              <input id="in-cust-phone" type="tel" placeholder="+91 96776 90435" class="w-full px-3 py-2 rounded-xl bg-surface border border-zinc-200 text-xs focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <!-- Promo Code (CAFE10) -->
+          <div>
+            <div class="flex gap-2">
+              <input id="in-promo" type="text" placeholder="Promo code (try CAFE10)" class="flex-1 px-3.5 py-2 rounded-full bg-surface border border-zinc-200 text-xs uppercase focus:outline-none focus:border-black" />
+              <button id="apply-promo-btn" type="button" class="px-4 py-2 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold transition-colors" data-i18n="applyBtn">Apply</button>
+            </div>
+            <p id="promo-feedback" class="text-[11px] mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Price Breakdown + VAT Toggle -->
+          <div class="p-4 rounded-2xl bg-surface border border-zinc-200/80 space-y-2 text-xs">
+            <div class="flex justify-between text-zinc-600">
+              <span data-i18n="subtotalLabel">Subtotal</span>
+              <span id="sum-subtotal" class="font-semibold text-ink" dir="ltr">0.000</span>
+            </div>
+            <div id="sum-discount-row" class="hidden flex justify-between text-emerald-700 font-semibold">
+              <span data-i18n="discountLabel">Promo (CAFE10 -10%)</span>
+              <span id="sum-discount" dir="ltr">-0.000</span>
+            </div>
+            <div class="flex items-center justify-between text-muted">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="vat-toggle" type="checkbox" checked class="w-3.5 h-3.5 accent-black rounded" />
+                <span data-i18n="vatLabel">VAT / Tax (10%)</span>
+              </label>
+              <span id="sum-vat" dir="ltr">0.000</span>
+            </div>
+            <div class="pt-2 border-t border-zinc-200 flex justify-between text-sm font-extrabold text-ink">
+              <span data-i18n="grandTotalLabel">Grand Total</span>
+              <span id="sum-total" dir="ltr">0.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Checkout Actions -->
+      <div id="cart-footer" class="p-4 border-t border-zinc-200 bg-white space-y-2 shrink-0 hidden">
+        <button id="btn-order-whatsapp" type="button" class="w-full py-3 px-4 rounded-full bg-accent font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-soft">
+          <span data-i18n="sendWhatsappBtn">Order via WhatsApp</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-order-sms" type="button" class="py-2.5 px-3 rounded-full bg-surface hover:bg-zinc-200/80 border border-zinc-200 text-ink font-semibold text-xs flex items-center justify-center transition-colors">
+            <span data-i18n="sendSmsBtn">Order via SMS</span>
+          </button>
+          <a href="tel:+919677690435" class="py-2.5 px-3 rounded-full bg-surface hover:bg-zinc-200/80 border border-zinc-200 text-ink font-semibold text-xs flex items-center justify-center transition-colors">
+            <span data-i18n="directCallBtn">Direct Call</span>
+          </a>
+        </div>
+        <button id="btn-copy-summary" type="button" class="w-full py-2 px-3 rounded-full text-muted hover:text-ink hover:bg-surface font-semibold text-xs transition-colors" data-i18n="copySummaryBtn">
+          Copy Order Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. RECENT ORDERS / QUICK REORDER DRAWER ==================== -->
+  <div id="orders-backdrop" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+    <div class="fixed top-0 end-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink" data-i18n="recentOrdersTitle">Recent Orders</h3>
+          <p class="text-xs text-muted" data-i18n="recentOrdersSub">View past receipts or reorder in one tap</p>
+        </div>
+        <button id="close-orders-btn" type="button" class="w-9 h-9 rounded-full hover:bg-surface text-ink flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="orders-history-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 start-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-ink text-white text-xs font-semibold shadow-float whitespace-nowrap">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CONTACT_WA = '919677690435';
+      const CONTACT_TEL = '+919677690435';
+
+      /* ---------- 1. CURRENCIES & ACCENT THEMES ---------- */
+      const CURRENCIES = {
+        BHD: { code: 'BHD', rate: 1, decimals: 3 },
+        AED: { code: 'AED', rate: 9.75, decimals: 2 },
+        SAR: { code: 'SAR', rate: 9.95, decimals: 2 },
+        USD: { code: 'USD', rate: 2.65, decimals: 2 },
+        INR: { code: 'INR', rate: 225, decimals: 2 }
+      };
+
+      const THEMES = {
+        black: { id: 'black', label: 'Apple Black', accent: '#1D1D1F', hover: '#000000', soft: '#F5F5F7' },
+        gold: { id: 'gold', label: 'Espresso Gold', accent: '#9A6B2F', hover: '#7D5522', soft: '#FBF6EE' },
+        matcha: { id: 'matcha', label: 'Matcha Green', accent: '#2D5A3D', hover: '#20422C', soft: '#F1F7F3' },
+        terracotta: { id: 'terracotta', label: 'Warm Terracotta', accent: '#B85032', hover: '#963E25', soft: '#FDF3F0' }
+      };
+
+      /* ---------- 2. CATEGORIES & 16 CURATED MENU ITEMS (Base prices in BHD) ---------- */
+      const CATEGORIES = [
+        { id: 'all', en: 'All', ar: 'الكل' },
+        { id: 'signature', en: 'Signature', ar: 'المميزة' },
+        { id: 'hot-coffee', en: 'Hot Coffee', ar: 'قهوة ساخنة' },
+        { id: 'iced-coffee', en: 'Iced Coffee', ar: 'قهوة باردة' },
+        { id: 'matcha-tea', en: 'Matcha & Tea', ar: 'ماتشا وشاي' },
+        { id: 'bakery', en: 'Bakery', ar: 'المخبوزات' },
+        { id: 'desserts', en: 'Desserts', ar: 'الحلويات' }
+      ];
+
+      const MENU_ITEMS = [
+        {
+          id: 'iced-spanish-latte',
+          name: 'Iced Spanish Latte', nameAr: 'آيس سبانش لاتيه',
+          category: 'signature', bestseller: true, isIced: true, isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced',
+          price: 2.200,
+          descEn: 'Double espresso poured over chilled velvety milk and sweet condensed cream.',
+          descAr: 'دبل إسبريسو مع حليب بارد ولمسة ناعمة من الحليب المكثف.',
+          img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'signature-rose-matcha',
+          name: 'Signature Rose Matcha', nameAr: 'روز ماتشا المميزة',
+          category: 'matcha-tea', bestseller: true, isIced: true, isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced',
+          price: 2.400,
+          descEn: 'Ceremonial Uji matcha layered with silky milk and delicate organic rose.',
+          descAr: 'ماتشا يابانية فاخرة مع حليب ناعم ونكهة الورد الطبيعية.',
+          img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'precision-v60',
+          name: 'Precision V60 Pour Over', nameAr: 'قهوة مقطرة V60',
+          category: 'hot-coffee', bestseller: true, isIced: false, isDrink: true, hasTemp: true, hasMilk: false, defaultTemp: 'Hot',
+          price: 2.300,
+          descEn: 'Single-origin specialty beans hand-poured for crisp floral and citrus clarity.',
+          descAr: 'بن مختص أحادي المصدر يُقطّر يدوياً بدقة لإبراز الإيحاءات.',
+          img: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'classic-flat-white',
+          name: 'Classic Flat White', nameAr: 'فلات وايت كلاسيك',
+          category: 'hot-coffee', bestseller: false, isIced: false, isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot',
+          price: 1.800,
+          descEn: 'Double ristretto crowned with glossy, finely textured microfoam.',
+          descAr: 'دبل ريستريتو مع رغوة حليب ناعمة ومتجانسة.',
+          img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'cortado',
+          name: 'Cortado', nameAr: 'كورتادو',
+          category: 'hot-coffee', bestseller: false, isIced: false, isDrink: true, hasTemp: false, hasMilk: true, defaultTemp: 'Hot',
+          price: 1.600,
+          descEn: 'Equal parts bold espresso and warm silky milk for a balanced finish.',
+          descAr: 'كمية متساوية من الإسبريسو الغني والحليب الدافئ الناعم.',
+          img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'iced-caramel-macchiato',
+          name: 'Iced Caramel Macchiato', nameAr: 'آيس كراميل ماكياتو',
+          category: 'iced-coffee', bestseller: false, isIced: true, isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced',
+          price: 2.100,
+          descEn: 'Chilled milk marked with rich espresso and house-made golden caramel.',
+          descAr: 'حليب بارد مع إسبريسو غني وصوص الكراميل الذهبي.',
+          img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'cold-brew-tonic',
+          name: 'Cold Brew Tonic', nameAr: 'كولد برو تونيك',
+          category: 'iced-coffee', bestseller: false, isIced: true, isDrink: true, hasTemp: false, hasMilk: false, defaultTemp: 'Iced',
+          price: 2.200,
+          descEn: '18-hour slow-steeped cold brew over sparkling botanical tonic and citrus zest.',
+          descAr: 'كولد برو منقوع 18 ساعة مع تونيك فوار وقشر الحمضيات.',
+          img: 'https://images.unsplash.com/photo-1517959105821-eaf2591984ca?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'ceremonial-matcha-latte',
+          name: 'Ceremonial Matcha Latte', nameAr: 'ماتشا لاتيه فاخر',
+          category: 'matcha-tea', bestseller: true, isIced: true, isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Iced',
+          price: 2.200,
+          descEn: 'First-harvest ceremonial matcha hand-whisked to a smooth emerald cream.',
+          descAr: 'ماتشا يابانية مخفوقة يدوياً بقوام كريمي ناعم.',
+          img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'saffron-cardamom-latte',
+          name: 'Saffron Cardamom Latte', nameAr: 'لاتيه الزعفران والهيل',
+          category: 'signature', bestseller: false, isIced: false, isDrink: true, hasTemp: true, hasMilk: true, defaultTemp: 'Hot',
+          price: 2.300,
+          descEn: 'Aromatic Persian saffron and freshly cracked cardamom infused into specialty espresso.',
+          descAr: 'زعفران فاخر وهيل طازج ممزوج مع الإسبريسو المختص.',
+          img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'pistachio-croissant',
+          name: 'Pistachio Croissant', nameAr: 'كرواسون البستاشيو',
+          category: 'bakery', bestseller: true, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 1.900,
+          descEn: 'Flaky French butter croissant filled with roasted Sicilian pistachio cream.',
+          descAr: 'كرواسون فرنسي مقرمش محشو بكريمة الفستق المحمص.',
+          img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'almond-croissant',
+          name: 'Almond Croissant', nameAr: 'كرواسون اللوز',
+          category: 'bakery', bestseller: false, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 1.800,
+          descEn: 'Twice-baked croissant layered with almond frangipane and toasted sliced almonds.',
+          descAr: 'كرواسون مخبوز مرتين بحشوة اللوز وشرائح اللوز المحمص.',
+          img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'sea-salt-cookie',
+          name: 'Sea Salt Chocolate Cookie', nameAr: 'كوكيز الشوكولاتة بملح البحر',
+          category: 'bakery', bestseller: true, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 1.400,
+          descEn: 'Warm dark chocolate chunk cookie finished with flaky Maldon sea salt.',
+          descAr: 'كوكيز دافئ بقطع الشوكولاتة الداكنة ورشة ملح البحر.',
+          img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'san-sebastian',
+          name: 'San Sebastian Cheesecake', nameAr: 'تشيز كيك سان سيباستيان',
+          category: 'desserts', bestseller: true, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 2.600,
+          descEn: 'Caramelized Basque burnt cheesecake served with warm Belgian chocolate pour.',
+          descAr: 'تشيز كيك سان سيباستيان كريمي مع صوص الشوكولاتة البلجيكية.',
+          img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'tiramisu-cup',
+          name: 'Tiramisu Cup', nameAr: 'تيراميسو كلاسيك',
+          category: 'desserts', bestseller: false, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 2.400,
+          descEn: 'Espresso-soaked savoiardi layered with whipped mascarpone and cocoa dust.',
+          descAr: 'بسكويت مشرب بالإسبريسو مع كريمة الماسكاربوني والكاكاو.',
+          img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'brioche-french-toast',
+          name: 'Brioche French Toast', nameAr: 'فرنش توست بريوش',
+          category: 'desserts', bestseller: false, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 2.900,
+          descEn: 'Caramelized thick-cut brioche topped with vanilla bean cream and berries.',
+          descAr: 'بريوش مكرمل مع كريمة الفانيليا والتوت الطازج.',
+          img: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'honey-cake',
+          name: 'Honey Cake', nameAr: 'كيكة العسل',
+          category: 'desserts', bestseller: false, isIced: false, isDrink: false, hasTemp: false, hasMilk: false,
+          price: 2.500,
+          descEn: 'Delicate caramelized honey sponge layers with velvety sour cream frosting.',
+          descAr: 'طبقات رقيقة من كيك العسل المكرمل مع كريمة ناعمة.',
+          img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      /* ---------- 3. BARISTA OPTIONS ---------- */
+      const TEMPS = [{ id: 'Hot', en: 'Hot', ar: 'ساخن' }, { id: 'Iced', en: 'Iced', ar: 'بارد' }];
+      const SIZES = [{ id: 'Regular', en: 'Regular', ar: 'عادي', add: 0 }, { id: 'Large', en: 'Large', ar: 'كبير', add: 0.400 }];
+      const MILKS = [
+        { id: 'Whole', en: 'Whole', ar: 'كامل الدسم', add: 0 },
+        { id: 'Oat', en: 'Oat', ar: 'شوفان', add: 0.300 },
+        { id: 'Almond', en: 'Almond', ar: 'لوز', add: 0.300 },
+        { id: 'Coconut', en: 'Coconut', ar: 'جوز الهند', add: 0.300 },
+        { id: 'Skim', en: 'Skim', ar: 'قليل الدسم', add: 0 }
+      ];
+      const SWEETNESS = ['0%', '25%', '50%', '75%', '100%'];
+      const ADDONS = [
+        { id: 'shot', en: 'Extra Espresso Shot', ar: 'شوت إسبريسو إضافي', add: 0.400 },
+        { id: 'vanilla', en: 'Vanilla Syrup', ar: 'شراب الفانيليا', add: 0.250 },
+        { id: 'caramel', en: 'Caramel Drizzle', ar: 'صوص كراميل', add: 0.250 },
+        { id: 'whip', en: 'Whipped Cream', ar: 'كريمة مخفوقة', add: 0.300 }
+      ];
+
+      /* ---------- 4. TRANSLATIONS (EN / AR) ---------- */
+      const I18N = {
+        en: {
+          statusOpen: 'Open Now',
+          customizeDemoBtn: 'Customize Demo',
+          recentOrdersBtn: 'Orders',
+          bagBtn: 'Bag',
+          heroPill: 'Zero Commission • Direct WhatsApp Ordering',
+          heroDesc: 'Crafted for modern cafes. Browse our curated specialty coffee, ceremonial matcha, and artisan bakery menu—customize every cup and order car-side, dine-in, takeout, or delivery in seconds.',
+          whatsappBtn: 'WhatsApp',
+          callBtn: 'Direct Call',
+          smsBtn: 'SMS Order',
+          customizeShortBtn: 'Customize',
+          heroCardTag: 'Interactive Live Demo',
+          heroCardTitle: 'Try Promo Code: CAFE10',
+          exploreMenuBtn: 'View Menu',
+          menuEyebrow: 'Curated Menu',
+          menuTitle: 'Coffee, Matcha & Bakery',
+          noItemsTitle: 'No items match your filter',
+          noItemsSub: 'Try another search keyword or switch back to All.',
+          footerPitch: 'Want this custom ordering app branded for your cafe with zero monthly commissions?',
+          footerWhatsapp: 'WhatsApp: +91 96776 90435',
+          viewBagBtn: 'View Bag',
+          customizerTitle: 'Customize Live Demo',
+          customizerSub: "Preview your cafe's brand, currency & theme instantly",
+          custBrandName: 'Cafe Name',
+          custBrandTagline: 'Tagline / Subtitle',
+          custCurrency: 'Currency',
+          custTheme: 'Accent Theme',
+          resetBtn: 'Reset',
+          applyChangesBtn: 'Apply & Preview',
+          optTemp: 'Temperature',
+          optSize: 'Size',
+          optMilk: 'Milk Choice',
+          optSweet: 'Sweetness Level',
+          optAddons: 'Extra Add-ons',
+          optNotes: 'Barista Notes',
+          addToBagBtn: 'Add to Bag',
+          yourBagTitle: 'Your Bag',
+          orderModeLabel: 'Order Mode',
+          modeCar: '🚗 Car-Side',
+          modeDineIn: '🍽️ Dine-In',
+          modeTakeout: '🛍️ Takeout',
+          modeDelivery: '🛵 Delivery',
+          carModel: 'Car Model',
+          carColor: 'Color',
+          carPlate: 'Plate No.',
+          tableNo: 'Table Number',
+          pickupTime: 'Pickup Time',
+          delArea: 'Area',
+          delBldg: 'Building / Villa',
+          delLandmark: 'Landmark',
+          custName: 'Your Name',
+          custPhone: 'Mobile',
+          applyBtn: 'Apply',
+          subtotalLabel: 'Subtotal',
+          discountLabel: 'Promo (CAFE10 -10%)',
+          vatLabel: 'VAT / Tax (10%)',
+          grandTotalLabel: 'Grand Total',
+          sendWhatsappBtn: 'Order via WhatsApp',
+          sendSmsBtn: 'Order via SMS',
+          directCallBtn: 'Direct Call',
+          copySummaryBtn: 'Copy Order Summary',
+          recentOrdersTitle: 'Recent Orders',
+          recentOrdersSub: 'View past receipts or reorder in one tap',
+          customizeBtn: 'Customize',
+          bestsellerTag: 'Bestseller'
+        },
+        ar: {
+          statusOpen: 'مفتوح الآن',
+          customizeDemoBtn: 'تخصيص العرض',
+          recentOrdersBtn: 'طلباتي',
+          bagBtn: 'السلة',
+          heroPill: 'بدون عمولات • طلب مباشر عبر واتساب',
+          heroDesc: 'مصمم للمقاهي العصرية. تصفح قائمتنا للقهوة المختصة والماتشا والمخبوزات — خصص مشروبك واطلب للسيارة أو داخل المقهى أو سفري أو توصيل في ثوانٍ.',
+          whatsappBtn: 'واتساب',
+          callBtn: 'اتصال مباشر',
+          smsBtn: 'رسالة نصية',
+          customizeShortBtn: 'تخصيص',
+          heroCardTag: 'عرض تفاعلي مباشر',
+          heroCardTitle: 'جرب كود الخصم: CAFE10',
+          exploreMenuBtn: 'تصفح القائمة',
+          menuEyebrow: 'قائمتنا المختارة',
+          menuTitle: 'القهوة، الماتشا والمخبوزات',
+          noItemsTitle: 'لا توجد نتائج مطابقة',
+          noItemsSub: 'جرب البحث بكلمة أخرى أو العودة إلى الكل.',
+          footerPitch: 'هل ترغب في تطبيق طلبات مخصص لمقهاك بدون عمولات شهرية؟',
+          footerWhatsapp: 'واتساب: +91 96776 90435',
+          viewBagBtn: 'عرض السلة',
+          customizerTitle: 'تخصيص العرض المباشر',
+          customizerSub: 'عاين اسم مقهاك وعملتك ولونك المفضل فوراً',
+          custBrandName: 'اسم المقهى',
+          custBrandTagline: 'الوصف المختصر',
+          custCurrency: 'العملة',
+          custTheme: 'لون التصميم',
+          resetBtn: 'إعادة ضبط',
+          applyChangesBtn: 'تطبيق ومعاينة',
+          optTemp: 'الحرارة',
+          optSize: 'الحجم',
+          optMilk: 'نوع الحليب',
+          optSweet: 'مستوى السكر',
+          optAddons: 'إضافات',
+          optNotes: 'ملاحظات الباريستا',
+          addToBagBtn: 'إضافة إلى السلة',
+          yourBagTitle: 'سلة الطلبات',
+          orderModeLabel: 'طريقة الطلب',
+          modeCar: '🚗 للسيارة',
+          modeDineIn: '🍽️ محلي',
+          modeTakeout: '🛍️ سفري',
+          modeDelivery: '🛵 توصيل',
+          carModel: 'نوع السيارة',
+          carColor: 'اللون',
+          carPlate: 'رقم اللوحة',
+          tableNo: 'رقم الطاولة',
+          pickupTime: 'وقت الاستلام',
+          delArea: 'المنطقة',
+          delBldg: 'المبنى / الفيلا',
+          delLandmark: 'أقرب معلم',
+          custName: 'الاسم',
+          custPhone: 'رقم الجوال',
+          applyBtn: 'تطبيق',
+          subtotalLabel: 'المجموع الفرعي',
+          discountLabel: 'خصم (CAFE10 -10%)',
+          vatLabel: 'الضريبة (10%)',
+          grandTotalLabel: 'الإجمالي النهائي',
+          sendWhatsappBtn: 'الطلب عبر واتساب',
+          sendSmsBtn: 'الطلب عبر رسالة',
+          directCallBtn: 'اتصال مباشر',
+          copySummaryBtn: 'نسخ ملخص الطلب',
+          recentOrdersTitle: 'الطلبات السابقة',
+          recentOrdersSub: 'عرض الفواتير السابقة أو إعادة الطلب بنقرة واحدة',
+          customizeBtn: 'تخصيص',
+          bestsellerTag: 'الأكثر مبيعاً'
+        }
+      };
+
+      /* ---------- 5. PERSISTED STATE ---------- */
+      const DEFAULT_BRAND = {
+        name: 'YOUR CAFE',
+        tagline: 'Specialty Coffee & Bakery • Interactive Demo',
+        currency: 'BHD',
+        theme: 'black'
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch { return fallback; }
+      }
+
+      let state = {
+        brand: loadJSON('yc_brand', { ...DEFAULT_BRAND }),
+        favorites: loadJSON('yc_favorites', []),
+        recentOrders: loadJSON('yc_orders', []),
+        lang: 'en',
+        activeCategory: 'all',
+        quickFilter: 'all', // all | bestsellers | iced | favorites
+        searchQuery: '',
+        cart: [],
+        orderMode: 'car',
+        promoApplied: false,
+        vatEnabled: true,
+        orderRef: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        modalItem: null,
+        modalCfg: { temp: 'Iced', size: SIZES[0], milk: MILKS[0], sweetness: '50%', addons: [], qty: 1 }
+      };
+
+      /* ---------- 6. HELPERS ---------- */
+      function formatPrice(baseBHD) {
+        const cur = CURRENCIES[state.brand.currency] || CURRENCIES.BHD;
+        const converted = Number(baseBHD || 0) * cur.rate;
+        return `${cur.code} ${converted.toFixed(cur.decimals)}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2500);
+      }
+
+      function getInitials(name) {
+        const parts = (name || 'YC').trim().split(/\s+/);
+        return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+      }
+
+      /* ---------- 7. APPLY BRAND & THEME ---------- */
+      function applyBrand() {
+        const b = state.brand;
+        const theme = THEMES[b.theme] || THEMES.black;
+        document.documentElement.style.setProperty('--accent', theme.accent);
+        document.documentElement.style.setProperty('--accent-hover', theme.hover);
+        document.documentElement.style.setProperty('--accent-soft', theme.soft);
+
+        document.title = `${b.name} — ${b.tagline}`;
+        document.getElementById('brand-monogram').textContent = getInitials(b.name);
+        document.getElementById('header-brand-name').textContent = b.name;
+        document.getElementById('header-brand-tagline').textContent = b.tagline;
+        document.getElementById('hero-brand-title').textContent = b.name;
+        document.getElementById('hero-brand-subtitle').textContent = b.tagline;
+        document.getElementById('footer-brand-name').textContent = b.name;
+        document.getElementById('footer-brand-tagline').textContent = b.tagline;
+
+        renderMenuGrid();
+        renderCart();
+        updateRecentOrdersDot();
+      }
+
+      /* ---------- 8. BILINGUAL LANGUAGE TOGGLE ---------- */
+      function applyLanguage() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('lang-toggle').textContent = state.lang === 'en' ? 'عربي' : 'EN';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+
+        document.getElementById('menu-search').placeholder =
+          state.lang === 'ar' ? 'ابحث عن سبانش لاتيه، ماتشا، كرواسون...' : 'Search spanish latte, matcha, croissant...';
+
+        renderCategoryPills();
+        renderQuickChips();
+        renderMenuGrid();
+        setOrderMode(state.orderMode);
+        renderCart();
+      }
+
+      /* ---------- 9. CATEGORY PILLS, QUICK CHIPS & MENU GRID ---------- */
+      function renderCategoryPills() {
+        const box = document.getElementById('category-pills');
+        box.innerHTML = CATEGORIES.map(c => {
+          const active = state.activeCategory === c.id;
+          return `
+            <button type="button" data-cat="${c.id}" class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+              active ? 'bg-accent shadow-soft' : 'bg-white text-zinc-600 border border-zinc-200 hover:border-black hover:text-ink'
+            }">${state.lang === 'ar' ? c.ar : c.en}</button>
+          `;
+        }).join('');
+
+        box.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-cat');
+            renderCategoryPills();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      function renderQuickChips() {
+        const chips = [
+          { id: 'all', en: 'All Items', ar: 'الكل' },
+          { id: 'bestsellers', en: '★ Bestsellers', ar: '★ الأكثر مبيعاً' },
+          { id: 'iced', en: '🧊 Iced', ar: '🧊 بارد' },
+          { id: 'favorites', en: `♥ Favorites (${state.favorites.length})`, ar: `♥ المفضلة (${state.favorites.length})` }
+        ];
+        const box = document.getElementById('quick-filter-chips');
+        box.innerHTML = chips.map(ch => {
+          const active = state.quickFilter === ch.id;
+          return `
+            <button type="button" data-qf="${ch.id}" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+              active ? 'bg-ink text-white' : 'bg-white/80 text-muted border border-zinc-200 hover:text-ink'
+            }">${state.lang === 'ar' ? ch.ar : ch.en}</button>
+          `;
+        }).join('');
+
+        box.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.quickFilter = btn.getAttribute('data-qf');
+            renderQuickChips();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      function toggleFavorite(itemId) {
+        if (state.favorites.includes(itemId)) {
+          state.favorites = state.favorites.filter(id => id !== itemId);
+        } else {
+          state.favorites.push(itemId);
+        }
+        try { localStorage.setItem('yc_favorites', JSON.stringify(state.favorites)); } catch {}
+        renderQuickChips();
+        renderMenuGrid();
+      }
+
+      function renderMenuGrid() {
+        const grid = document.getElementById('menu-grid');
+        const empty = document.getElementById('menu-empty');
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = MENU_ITEMS.filter(item => {
+          const matchCat = state.activeCategory === 'all' || item.category === state.activeCategory;
+          const matchSearch = !q || item.name.toLowerCase().includes(q) || item.nameAr.includes(q) || item.descEn.toLowerCase().includes(q);
+          let matchQuick = true;
+          if (state.quickFilter === 'bestsellers') matchQuick = item.bestseller;
+          else if (state.quickFilter === 'iced') matchQuick = item.isIced;
+          else if (state.quickFilter === 'favorites') matchQuick = state.favorites.includes(item.id);
+          return matchCat && matchSearch && matchQuick;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        const btnLabel = I18N[state.lang].customizeBtn;
+        const bestLabel = I18N[state.lang].bestsellerTag;
+
+        grid.innerHTML = filtered.map(item => {
+          const title = state.lang === 'ar' ? item.nameAr : item.name;
+          const desc = state.lang === 'ar' ? item.descAr : item.descEn;
+          const isFav = state.favorites.includes(item.id);
+          return `
+            <article class="bg-white rounded-3xl border border-zinc-200/80 shadow-soft hover:shadow-card transition-all overflow-hidden flex flex-col h-full group">
+              <div class="relative aspect-[4/3] img-fallback overflow-hidden shrink-0">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+                ${item.bestseller ? `<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-ink shadow-sm">${bestLabel}</span>` : ''}
+                <button type="button" data-fav="${item.id}" aria-label="Favorite"
+                  class="absolute top-3 end-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition-transform active:scale-90">
+                  <svg class="w-4 h-4 ${isFav ? 'text-rose-500 fill-rose-500' : 'text-zinc-500 fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                </button>
+              </div>
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display font-bold text-sm sm:text-base text-ink leading-snug">${title}</h3>
+                    <span class="shrink-0 font-bold text-xs sm:text-sm text-ink" dir="ltr">${formatPrice(item.price)}</span>
+                  </div>
+                  <p class="text-xs text-muted mt-1.5 leading-relaxed line-clamp-2">${desc}</p>
+                </div>
+                <button type="button" data-open-item="${item.id}"
+                  class="w-full py-2.5 px-4 rounded-full bg-surface hover:bg-black hover:text-white text-ink font-semibold text-xs transition-all">
+                  + ${btnLabel}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-fav]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavorite(btn.getAttribute('data-fav'));
+          });
+        });
+
+        grid.querySelectorAll('[data-open-item]').forEach(btn => {
+          btn.addEventListener('click', () => openItemModal(btn.getAttribute('data-open-item')));
+        });
+      }
+
+      /* ---------- 10. CLIENT BRAND CUSTOMIZER MODAL ---------- */
+      let draftBrand = { ...state.brand };
+
+      function openCustomizer() {
+        draftBrand = { ...state.brand };
+        document.getElementById('cfg-brand-name').value = draftBrand.name;
+        document.getElementById('cfg-brand-tagline').value = draftBrand.tagline;
+        renderCustomizerChoices();
+        const m = document.getElementById('customizer-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCustomizer() {
+        const m = document.getElementById('customizer-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderCustomizerChoices() {
+        const curBox = document.getElementById('cfg-currency-grid');
+        curBox.innerHTML = Object.keys(CURRENCIES).map(code => {
+          const active = draftBrand.currency === code;
+          return `<button type="button" data-cur="${code}" class="py-2 rounded-xl border text-xs font-bold transition-all ${
+            active ? 'bg-ink text-white border-ink' : 'bg-surface text-ink border-zinc-200 hover:border-black'
+          }">${code}</button>`;
+        }).join('');
+        curBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftBrand.currency = btn.getAttribute('data-cur');
+            renderCustomizerChoices();
+          });
+        });
+
+        const thBox = document.getElementById('cfg-theme-grid');
+        thBox.innerHTML = Object.values(THEMES).map(t => {
+          const active = draftBrand.theme === t.id;
+          return `
+            <button type="button" data-th="${t.id}" class="flex items-center gap-2.5 p-2.5 rounded-2xl border text-xs font-semibold transition-all ${
+              active ? 'border-black bg-zinc-100' : 'border-zinc-200 bg-surface hover:border-zinc-400'
+            }">
+              <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background:${t.accent}"></span>
+              <span class="truncate">${t.label}</span>
+            </button>
+          `;
+        }).join('');
+        thBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftBrand.theme = btn.getAttribute('data-th');
+            renderCustomizerChoices();
+          });
+        });
+      }
+
+      /* ---------- 11. BARISTA ITEM CUSTOMIZATION MODAL ---------- */
+      function openItemModal(itemId) {
+        const item = MENU_ITEMS.find(i => i.id === itemId);
+        if (!item) return;
+
+        state.modalItem = item;
+        state.modalCfg = {
+          temp: item.defaultTemp || 'Iced',
+          size: SIZES[0],
+          milk: MILKS[0],
+          sweetness: '50%',
+          addons: [],
+          qty: 1
+        };
+
+        const imgEl = document.getElementById('modal-item-img');
+        imgEl.style.display = 'block';
+        imgEl.src = item.img;
+        document.getElementById('modal-item-name').textContent = state.lang === 'ar' ? item.nameAr : item.name;
+        document.getElementById('modal-item-desc').textContent = state.lang === 'ar' ? item.descAr : item.descEn;
+        document.getElementById('modal-item-notes').value = '';
+        document.getElementById('modal-qty-val').textContent = '1';
+
+        document.getElementById('opt-temp-group').classList.toggle('hidden', !item.hasTemp);
+        document.getElementById('opt-size-group').classList.toggle('hidden', !item.isDrink);
+        document.getElementById('opt-milk-group').classList.toggle('hidden', !item.hasMilk);
+        document.getElementById('opt-sweet-group').classList.toggle('hidden', !item.isDrink);
+        document.getElementById('opt-addons-group').classList.toggle('hidden', !item.isDrink);
+
+        renderItemModalOptions();
+        updateItemModalPrice();
+
+        const m = document.getElementById('item-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeItemModal() {
+        const m = document.getElementById('item-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderItemModalOptions() {
+        const cfg = state.modalCfg;
+        const isAr = state.lang === 'ar';
+
+        const tempBox = document.getElementById('opt-temp-buttons');
+        tempBox.innerHTML = TEMPS.map(t => `
+          <button type="button" data-temp="${t.id}" class="py-2.5 px-3 rounded-2xl border text-xs font-semibold transition-all ${
+            cfg.temp === t.id ? 'bg-accent border-accent' : 'bg-surface text-ink border-zinc-200 hover:border-zinc-400'
+          }">${isAr ? t.ar : t.en}</button>
+        `).join('');
+        tempBox.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          cfg.temp = b.getAttribute('data-temp'); renderItemModalOptions();
+        }));
+
+        const sizeBox = document.getElementById('opt-size-buttons');
+        sizeBox.innerHTML = SIZES.map((s, idx) => `
+          <button type="button" data-size="${idx}" class="py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-between transition-all ${
+            cfg.size.id === s.id ? 'bg-accent border-accent' : 'bg-surface text-ink border-zinc-200 hover:border-zinc-400'
+          }">
+            <span>${isAr ? s.ar : s.en}</span>
+            <span class="opacity-75" dir="ltr">${s.add > 0 ? '+' + formatPrice(s.add) : ''}</span>
+          </button>
+        `).join('');
+        sizeBox.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          cfg.size = SIZES[parseInt(b.getAttribute('data-size'), 10)]; renderItemModalOptions(); updateItemModalPrice();
+        }));
+
+        const milkBox = document.getElementById('opt-milk-buttons');
+        milkBox.innerHTML = MILKS.map((m, idx) => `
+          <button type="button" data-milk="${idx}" class="py-2 px-2.5 rounded-2xl border text-xs font-semibold flex items-center justify-between transition-all ${
+            cfg.milk.id === m.id ? 'bg-accent border-accent' : 'bg-surface text-ink border-zinc-200 hover:border-zinc-400'
+          }">
+            <span>${isAr ? m.ar : m.en}</span>
+            ${m.add > 0 ? `<span class="opacity-75 text-[10px]" dir="ltr">+${formatPrice(m.add)}</span>` : ''}
+          </button>
+        `).join('');
+        milkBox.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          cfg.milk = MILKS[parseInt(b.getAttribute('data-milk'), 10)]; renderItemModalOptions(); updateItemModalPrice();
+        }));
+
+        const sweetBox = document.getElementById('opt-sweet-buttons');
+        sweetBox.innerHTML = SWEETNESS.map(sw => `
+          <button type="button" data-sw="${sw}" class="py-2 rounded-2xl border text-xs font-semibold transition-all ${
+            cfg.sweetness === sw ? 'bg-accent border-accent' : 'bg-surface text-ink border-zinc-200 hover:border-zinc-400'
+          }">${sw}</button>
+        `).join('');
+        sweetBox.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          cfg.sweetness = b.getAttribute('data-sw'); renderItemModalOptions();
+        }));
+
+        const addonBox = document.getElementById('opt-addons-list');
+        addonBox.innerHTML = ADDONS.map(a => {
+          const checked = cfg.addons.some(x => x.id === a.id);
+          return `
+            <label class="flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition-all ${
+              checked ? 'border-black bg-zinc-100' : 'border-zinc-200 bg-surface hover:border-zinc-400'
+            }">
+              <span class="flex items-center gap-2.5 text-xs font-semibold text-ink">
+                <input type="checkbox" data-addon="${a.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-black rounded" />
+                <span>${isAr ? a.ar : a.en}</span>
+              </span>
+              <span class="text-xs font-semibold text-zinc-600" dir="ltr">+${formatPrice(a.add)}</span>
+            </label>
+          `;
+        }).join('');
+        addonBox.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
+          const obj = ADDONS.find(x => x.id === cb.getAttribute('data-addon'));
+          if (cb.checked) cfg.addons.push(obj);
+          else cfg.addons = cfg.addons.filter(x => x.id !== obj.id);
+          renderItemModalOptions(); updateItemModalPrice();
+        }));
+      }
+
+      function calcUnitBasePrice() {
+        const item = state.modalItem;
+        const cfg = state.modalCfg;
+        let total = item.price;
+        if (item.isDrink) total += cfg.size.add;
+        if (item.hasMilk) total += cfg.milk.add;
+        if (item.isDrink) cfg.addons.forEach(a => total += a.add);
+        return total;
+      }
+
+      function updateItemModalPrice() {
+        document.getElementById('modal-total-price').textContent = formatPrice(calcUnitBasePrice() * state.modalCfg.qty);
+      }
+
+      /* ---------- 12. CART & CHECKOUT ---------- */
+      function setOrderMode(mode) {
+        state.orderMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.className = `mode-btn py-2 px-2 rounded-2xl border text-[11px] font-semibold text-center transition-all ${
+            active ? 'bg-accent border-accent' : 'bg-surface text-ink border-zinc-200 hover:border-zinc-400'
+          }`;
+        });
+        document.getElementById('fields-car').classList.toggle('hidden', mode !== 'car');
+        document.getElementById('fields-dinein').classList.toggle('hidden', mode !== 'dinein');
+        document.getElementById('fields-takeout').classList.toggle('hidden', mode !== 'takeout');
+        document.getElementById('fields-delivery').classList.toggle('hidden', mode !== 'delivery');
+      }
+
+      function getTotals() {
+        const subtotal = state.cart.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
+        const discount = state.promoApplied ? subtotal * 0.10 : 0;
+        const afterDiscount = subtotal - discount;
+        const vat = state.vatEnabled ? afterDiscount * 0.10 : 0;
+        const total = afterDiscount + vat;
+        return { subtotal, discount, vat, total };
+      }
+
+      function renderCart() {
+        const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+        const { subtotal, discount, vat, total } = getTotals();
+
+        document.getElementById('header-cart-count').textContent = qty;
+        const mobileBar = document.getElementById('mobile-cart-bar');
+        if (qty > 0) {
+          mobileBar.classList.remove('hidden');
+          document.getElementById('mobile-cart-count').textContent = qty;
+          document.getElementById('mobile-cart-total').textContent = formatPrice(total);
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+
+        const listEl = document.getElementById('cart-items-list');
+        const checkSec = document.getElementById('checkout-section');
+        const footSec = document.getElementById('cart-footer');
+
+        if (!state.cart.length) {
+          listEl.innerHTML = `
+            <div class="text-center py-12 px-4 rounded-3xl bg-surface border border-zinc-200/80">
+              <div class="text-3xl mb-2">☕</div>
+              <p class="font-bold text-sm text-ink">${state.lang === 'ar' ? 'سلة الطلبات فارغة' : 'Your bag is empty'}</p>
+              <p class="text-xs text-muted mt-1">${state.lang === 'ar' ? 'أضف قهوتك أو المخبوزات المفضلة للبدء.' : 'Add coffee, matcha, or bakery items to begin.'}</p>
+            </div>
+          `;
+          checkSec.classList.add('hidden');
+          footSec.classList.add('hidden');
+          return;
+        }
+
+        checkSec.classList.remove('hidden');
+        footSec.classList.remove('hidden');
+
+        listEl.innerHTML = state.cart.map(ci => `
+          <div class="p-4 rounded-2xl bg-surface border border-zinc-200/80 flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-ink">${state.lang === 'ar' ? ci.nameAr : ci.name}</div>
+              ${ci.optionsText ? `<p class="text-[11px] text-muted mt-0.5">${ci.optionsText}</p>` : ''}
+              ${ci.notes ? `<p class="text-[11px] text-ink mt-0.5 italic">Note: ${ci.notes}</p>` : ''}
+              <div class="mt-2.5 flex items-center gap-2.5">
+                <div class="inline-flex items-center bg-white border border-zinc-200 rounded-full">
+                  <button type="button" data-dec="${ci.uid}" class="w-6 h-6 text-xs font-bold hover:bg-surface rounded-s-full">−</button>
+                  <span class="px-2 text-xs font-bold">${ci.qty}</span>
+                  <button type="button" data-inc="${ci.uid}" class="w-6 h-6 text-xs font-bold hover:bg-surface rounded-e-full">+</button>
+                </div>
+                <button type="button" data-rem="${ci.uid}" class="text-[11px] font-semibold text-muted hover:text-ink underline">
+                  ${state.lang === 'ar' ? 'حذف' : 'Remove'}
+                </button>
+              </div>
+            </div>
+            <div class="font-bold text-xs text-ink shrink-0" dir="ltr">${formatPrice(ci.unitPrice * ci.qty)}</div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+          const f = state.cart.find(x => x.uid === b.getAttribute('data-inc'));
+          if (f) { f.qty++; renderCart(); }
+        }));
+        listEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
+          const uid = b.getAttribute('data-dec');
+          const f = state.cart.find(x => x.uid === uid);
+          if (f) { if (f.qty > 1) f.qty--; else state.cart = state.cart.filter(x => x.uid !== uid); renderCart(); }
+        }));
+        listEl.querySelectorAll('[data-rem]').forEach(b => b.addEventListener('click', () => {
+          state.cart = state.cart.filter(x => x.uid !== b.getAttribute('data-rem')); renderCart();
+        }));
+
+        document.getElementById('sum-subtotal').textContent = formatPrice(subtotal);
+        document.getElementById('sum-discount-row').classList.toggle('hidden', !state.promoApplied);
+        document.getElementById('sum-discount').textContent = '-' + formatPrice(discount);
+        document.getElementById('sum-vat').textContent = formatPrice(vat);
+        document.getElementById('sum-total').textContent = formatPrice(total);
+      }
+
+      function buildOrderSummary() {
+        const { subtotal, discount, vat, total } = getTotals();
+        const name = document.getElementById('in-cust-name').value.trim() || 'Guest';
+        const phone = document.getElementById('in-cust-phone').value.trim() || 'Not provided';
+
+        let modeStr = '';
+        if (state.orderMode === 'car') {
+          const m = document.getElementById('in-car-model').value.trim() || '-';
+          const c = document.getElementById('in-car-color').value.trim() || '-';
+          const p = document.getElementById('in-car-plate').value.trim() || '-';
+          modeStr = `Car-Side Pickup (${c} ${m} | Plate: ${p})`;
+        } else if (state.orderMode === 'dinein') {
+          modeStr = `Dine-In (Table: ${document.getElementById('in-table-no').value.trim() || '-'})`;
+        } else if (state.orderMode === 'takeout') {
+          modeStr = `Takeout (${document.getElementById('in-pickup-time').value})`;
+        } else {
+          const a = document.getElementById('in-del-area').value.trim() || '-';
+          const b = document.getElementById('in-del-bldg').value.trim() || '-';
+          const l = document.getElementById('in-del-landmark').value.trim() || '-';
+          modeStr = `Delivery (${a}, ${b}, Landmark: ${l})`;
+        }
+
+        const lines = state.cart.map((ci, i) => {
+          const opts = ci.optionsText ? ` [${ci.optionsText}]` : '';
+          const note = ci.notes ? ` (Note: ${ci.notes})` : '';
+          return `${i + 1}. ${ci.qty}x ${ci.name}${opts}${note} — ${formatPrice(ci.unitPrice * ci.qty)}`;
+        }).join('\n');
+
+        const parts = [
+          `*${state.brand.name} — Order ${state.orderRef}*`,
+          `-------------------------`,
+          `*Order Mode:* ${modeStr}`,
+          `*Customer:* ${name} (${phone})`,
+          `-------------------------`,
+          lines,
+          `-------------------------`,
+          `Subtotal: ${formatPrice(subtotal)}`
+        ];
+        if (state.promoApplied) parts.push(`Discount (CAFE10): -${formatPrice(discount)}`);
+        if (state.vatEnabled) parts.push(`VAT/Tax (10%): ${formatPrice(vat)}`);
+        parts.push(`*Grand Total: ${formatPrice(total)}*`);
+        return parts.join('\n');
+      }
+
+      /* ---------- 13. SAVE & RENDER RECENT ORDERS ---------- */
+      function saveOrderToHistory() {
+        if (!state.cart.length) return;
+        const { total } = getTotals();
+        const record = {
+          ref: state.orderRef,
+          date: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          totalText: formatPrice(total),
+          items: JSON.parse(JSON.stringify(state.cart))
+        };
+        state.recentOrders.unshift(record);
+        state.recentOrders = state.recentOrders.slice(0, 10);
+        try { localStorage.setItem('yc_orders', JSON.stringify(state.recentOrders)); } catch {}
+        state.orderRef = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('order-ref-id').textContent = state.orderRef;
+        updateRecentOrdersDot();
+      }
+
+      function updateRecentOrdersDot() {
+        document.getElementById('recent-orders-dot').classList.toggle('hidden', state.recentOrders.length === 0);
+      }
+
+      function renderRecentOrders() {
+        const box = document.getElementById('orders-history-list');
+        if (!state.recentOrders.length) {
+          box.innerHTML = `
+            <div class="text-center py-12 px-4 rounded-3xl bg-surface border border-zinc-200/80">
+              <div class="text-3xl mb-2">🧾</div>
+              <p class="font-bold text-sm text-ink">${state.lang === 'ar' ? 'لا توجد طلبات سابقة' : 'No recent orders yet'}</p>
+              <p class="text-xs text-muted mt-1">${state.lang === 'ar' ? 'ستظهر طلباتك هنا لإعادة الطلب بسهولة.' : 'Your placed orders will appear here for one-tap reorder.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = state.recentOrders.map((ord, idx) => `
+          <div class="p-4 rounded-2xl bg-surface border border-zinc-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-ink">${ord.ref}</span>
+              <span class="text-[11px] text-muted">${ord.date}</span>
+            </div>
+            <ul class="text-xs text-zinc-600 space-y-1">
+              ${ord.items.map(it => `<li>• ${it.qty}x ${state.lang === 'ar' ? it.nameAr : it.name}</li>`).join('')}
+            </ul>
+            <div class="pt-2 border-t border-zinc-200 flex items-center justify-between">
+              <span class="font-bold text-xs text-ink" dir="ltr">${ord.totalText}</span>
+              <button type="button" data-reorder="${idx}" class="px-3.5 py-1.5 rounded-full bg-accent text-[11px] font-semibold">
+                ${state.lang === 'ar' ? 'إعادة الطلب' : 'Reorder'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('[data-reorder]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ord = state.recentOrders[parseInt(btn.getAttribute('data-reorder'), 10)];
+            if (!ord) return;
+            state.cart = JSON.parse(JSON.stringify(ord.items));
+            document.getElementById('orders-backdrop').classList.add('hidden');
+            openCartDrawer();
+            showToast(state.lang === 'ar' ? 'تمت إضافة الطلب السابق إلى السلة' : 'Order loaded into your bag');
+          });
+        });
+      }
+
+      function openCartDrawer() {
+        document.getElementById('order-ref-id').textContent = state.orderRef;
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderCart();
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('cart-backdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* ---------- 14. EVENT LISTENERS ---------- */
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        applyLanguage();
+      });
+
+      document.getElementById('menu-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderMenuGrid();
+      });
+
+      // Brand Customizer
+      document.getElementById('open-customizer-btn').addEventListener('click', openCustomizer);
+      document.getElementById('hero-customizer-btn').addEventListener('click', openCustomizer);
+      document.getElementById('close-customizer-btn').addEventListener('click', closeCustomizer);
+      document.getElementById('customizer-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'customizer-modal') closeCustomizer();
+      });
+      document.getElementById('save-customizer-btn').addEventListener('click', () => {
+        draftBrand.name = document.getElementById('cfg-brand-name').value.trim() || DEFAULT_BRAND.name;
+        draftBrand.tagline = document.getElementById('cfg-brand-tagline').value.trim() || DEFAULT_BRAND.tagline;
+        state.brand = { ...draftBrand };
+        try { localStorage.setItem('yc_brand', JSON.stringify(state.brand)); } catch {}
+        applyBrand();
+        closeCustomizer();
+        showToast(state.lang === 'ar' ? 'تم تحديث تصميم العرض!' : 'Live demo customized!');
+      });
+      document.getElementById('reset-customizer-btn').addEventListener('click', () => {
+        state.brand = { ...DEFAULT_BRAND };
+        try { localStorage.removeItem('yc_brand'); } catch {}
+        applyBrand();
+        closeCustomizer();
+        showToast(state.lang === 'ar' ? 'تمت إعادة الضبط' : 'Demo reset to default');
+      });
+
+      // Item Modal
+      document.getElementById('close-item-modal-btn').addEventListener('click', closeItemModal);
+      document.getElementById('item-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'item-modal') closeItemModal();
+      });
+      document.getElementById('modal-qty-minus').addEventListener('click', () => {
+        if (state.modalCfg.qty > 1) {
+          state.modalCfg.qty--;
+          document.getElementById('modal-qty-val').textContent = state.modalCfg.qty;
+          updateItemModalPrice();
+        }
+      });
+      document.getElementById('modal-qty-plus').addEventListener('click', () => {
+        state.modalCfg.qty++;
+        document.getElementById('modal-qty-val').textContent = state.modalCfg.qty;
+        updateItemModalPrice();
+      });
+      document.getElementById('modal-add-btn').addEventListener('click', () => {
+        const item = state.modalItem;
+        const cfg = state.modalCfg;
+        const notes = document.getElementById('modal-item-notes').value.trim();
+        const details = [];
+        if (item.hasTemp) details.push(cfg.temp);
+        if (item.isDrink) details.push(cfg.size.id);
+        if (item.hasMilk) details.push(cfg.milk.id + ' Milk');
+        if (item.isDrink) details.push('Sweet ' + cfg.sweetness);
+        if (item.isDrink) cfg.addons.forEach(a => details.push(a.en));
+
+        state.cart.push({
+          uid: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: item.name,
+          nameAr: item.nameAr,
+          unitPrice: calcUnitBasePrice(),
+          qty: cfg.qty,
+          optionsText: details.join(' · '),
+          notes
+        });
+        closeItemModal();
+        renderCart();
+        showToast(state.lang === 'ar' ? `تمت إضافة ${item.nameAr}` : `Added ${item.name} to bag`);
+      });
+
+      // Cart Drawer
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('mobile-open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cart-backdrop') closeCartDrawer();
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setOrderMode(btn.getAttribute('data-mode')));
+      });
+
+      document.getElementById('vat-toggle').addEventListener('change', (e) => {
+        state.vatEnabled = e.target.checked;
+        renderCart();
+      });
+
+      document.getElementById('apply-promo-btn').addEventListener('click', () => {
+        const code = document.getElementById('in-promo').value.trim().toUpperCase();
+        const fb = document.getElementById('promo-feedback');
+        fb.classList.remove('hidden');
+        if (code === 'CAFE10') {
+          state.promoApplied = true;
+          fb.className = 'text-[11px] mt-1.5 font-semibold text-emerald-700';
+          fb.textContent = state.lang === 'ar' ? '✓ تم تطبيق خصم 10% (CAFE10)' : '✓ 10% discount applied (CAFE10)';
+        } else {
+          state.promoApplied = false;
+          fb.className = 'text-[11px] mt-1.5 font-semibold text-rose-600';
+          fb.textContent = state.lang === 'ar' ? 'كود غير صالح. جرب CAFE10' : 'Invalid code. Try CAFE10';
+        }
+        renderCart();
+      });
+
+      document.getElementById('btn-order-whatsapp').addEventListener('click', () => {
+        const text = encodeURIComponent(buildOrderSummary());
+        saveOrderToHistory();
+        window.open(`https://wa.me/${CONTACT_WA}?text=${text}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('btn-order-sms').addEventListener('click', () => {
+        const text = encodeURIComponent(buildOrderSummary());
+        saveOrderToHistory();
+        window.location.href = `sms:${CONTACT_TEL}?&body=${text}`;
+      });
+
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        const text = buildOrderSummary();
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(state.lang === 'ar' ? 'تم نسخ ملخص الطلب!' : 'Order summary copied!');
+        } catch {
+          showToast('Unable to copy automatically.');
+        }
+      });
+
+      // Recent Orders Drawer
+      document.getElementById('open-orders-btn').addEventListener('click', () => {
+        renderRecentOrders();
+        document.getElementById('orders-backdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('close-orders-btn').addEventListener('click', () => {
+        document.getElementById('orders-backdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('orders-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'orders-backdrop') {
+          document.getElementById('orders-backdrop').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+
+      /* ---------- 15. INIT ---------- */
+      applyBrand();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
